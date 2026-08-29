@@ -1,0 +1,25 @@
+# nginx.conf.example
+# Contoh konfigurasi Nginx. Sesuaikan `server_name`, `root`, dan path
+# socket php-fpm dengan server kamu, lalu simpan ke
+# /etc/nginx/sites-available/nama-project dan buat symlink ke sites-enabled.
+
+server {
+    listen 80;
+    server_name contoh-domain.com;
+    root /path/ke/project/public;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
+    }
+
+    # Cegah akses langsung ke file .env / file dot lainnya
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}

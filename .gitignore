@@ -1,0 +1,4 @@
+/.env
+/tailwindcss
+/tailwindcss.exe
+/storage/logs/*.log
